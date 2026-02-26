@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  fastapi-health:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "9999:8000"
+    environment:
+      # Set your OpenAI key here or export in the shell before running docker compose.
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      # SMTP settings for sending real emails
+      - SMTP_HOST=smtp.gmail.com
+      - SMTP_PORT=587
+      - SMTP_USER=barcomajoshua87@gmail.com
+      # IMPORTANT: keep your real Gmail App Password here (already set by you)
+      - SMTP_PASSWORD=sama iaho frkm nunf
+      - SMTP_USE_TLS=true
+      - SMTP_FROM="Joshua <barcomajoshua87@gmail.com>"
+      # Google Calendar settings
+      - GOOGLE_SERVICE_ACCOUNT_FILE=/app/creds/gcal_service_account.json
+      - GOOGLE_CALENDAR_ID=barcomajoshua39@gmail.com
+    restart: unless-stopped
+    # Mount credentials (and optionally code) into the container
+    volumes:
+      - .:/app
+      - ./creds:/app/creds:ro
